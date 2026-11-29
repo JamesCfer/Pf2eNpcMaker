@@ -17,6 +17,7 @@ import { detectModuleFolder,
 import { enrichSpellsFromCompendium,
          sanitizeActorDataPf2e,
          tryFixValidationError }     from './sanitizer.js';
+import { automateDocumentData }   from './core/automation/effects-foundry.js';
 
 const MODULE_FOLDER = detectModuleFolder('Pf2eNpcMaker');
 const NPC_ENDPOINT  = `${N8N_BASE}/webhook/npc-builder`;
@@ -125,6 +126,7 @@ export class Pf2eNpcAdapter extends SystemAdapter {
 
     await enrichSpellsFromCompendium(actorData);
     sanitizeActorDataPf2e(actorData);
+    await automateDocumentData(actorData, { kind: 'actor' });
 
     let actor, attempts = 0;
     const maxAttempts = 10;
@@ -274,6 +276,7 @@ export class Pf2eNpcAdapter extends SystemAdapter {
 
       await enrichSpellsFromCompendium(newActorData);
       sanitizeActorDataPf2e(newActorData);
+      await automateDocumentData(newActorData, { kind: 'actor' });
 
       let newActor, attempts = 0;
       while (!newActor && attempts < 10) {
